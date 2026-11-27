@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1e9">
+  <title>Rachunek na spółkę</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="split.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <p class="kicker"><span class="mark" aria-hidden="true">÷</span> Kalkulator podziału</p>
+      <h1>Rachunek<br>na <em>spółkę.</em></h1>
+      <p class="intro">Podziel rachunek po równo, z dokładnością do grosza.</p>
+    </header>
+
+    <div class="workspace">
+      <form id="split-form" class="panel form" novalidate aria-labelledby="form-title">
+        <p class="eyebrow"><span>01</span> Dane rachunku</p>
+        <h2 id="form-title">Ile do podziału?</h2>
+        <div class="field">
+          <label for="amount">Kwota rachunku</label>
+          <div class="input-wrap">
+            <input id="amount" name="amount" type="text" inputmode="decimal" value="100,00" required aria-describedby="amount-hint">
+            <span class="unit" aria-hidden="true">zł</span>
+          </div>
+          <p id="amount-hint" class="hint">Od 0 do 999 999,99 zł. Użyj przecinka lub kropki.</p>
+        </div>
+        <div class="field">
+          <label for="people">Liczba osób</label>
+          <input id="people" name="people" type="number" inputmode="numeric" min="1" max="100" step="1" value="3" required aria-describedby="people-hint">
+          <p id="people-hint" class="hint">Od 1 do 100 osób.</p>
+        </div>
+        <p id="error" role="alert" hidden></p>
+        <button type="submit">Podziel rachunek <span aria-hidden="true">→</span></button>
+      </form>
+
+      <section class="panel receipt" aria-labelledby="result-title">
+        <p class="eyebrow"><span>02</span> Rozliczenie</p>
+        <h2 id="result-title">Kto ile płaci?</h2>
+        <div id="result" aria-live="polite" aria-atomic="true"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

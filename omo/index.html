@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rachunek na spółkę</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <div class="card">
+      <header class="card__header">
+        <span class="card__eyebrow">Szybki podział</span>
+        <h1 class="card__title">Rachunek na spółkę</h1>
+        <p class="card__lead">Podziel kwotę między osoby co do grosza. Jeśli zostaną grosze, pierwsze osoby dopłacą po groszu.</p>
+      </header>
+
+      <form id="split-form" class="split-form" novalidate>
+        <div class="field">
+          <label for="amount" class="field__label">Kwota rachunku</label>
+          <div class="field__input-wrapper">
+            <input
+              id="amount"
+              name="amount"
+              type="text"
+              inputmode="decimal"
+              value="100,00"
+              class="field__input field__input--amount"
+              aria-describedby="amount-hint"
+              autocomplete="off"
+            >
+            <span class="field__suffix" aria-hidden="true">zł</span>
+          </div>
+          <span id="amount-hint" class="field__hint">np. 100,00</span>
+        </div>
+
+        <div class="field">
+          <label for="people" class="field__label">Liczba osób</label>
+          <div class="field__input-wrapper">
+            <input
+              id="people"
+              name="people"
+              type="number"
+              min="1"
+              max="100"
+              value="3"
+              class="field__input field__input--people"
+              aria-describedby="people-hint"
+            >
+          </div>
+          <span id="people-hint" class="field__hint">Od 1 do 100 osób</span>
+        </div>
+
+        <button type="submit" class="submit-btn">Podziel rachunek</button>
+      </form>
+
+      <section class="result-section" aria-labelledby="result-label">
+        <h2 id="result-label" class="visually-hidden">Wynik podziału</h2>
+        <p id="error" class="error-message" role="alert" hidden></p>
+        <div id="result" class="result" aria-live="polite" style="white-space: pre-line;"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
